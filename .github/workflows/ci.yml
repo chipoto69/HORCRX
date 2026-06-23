@@ -16,7 +16,7 @@ jobs:
     name: ci/commitlint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 0
       - name: Validate Conventional Commit subjects
@@ -55,7 +55,7 @@ jobs:
     name: ci/schema-validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
@@ -90,7 +90,7 @@ jobs:
     name: ci/markdown-link-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Check internal markdown links
         shell: bash
         run: |
@@ -150,7 +150,7 @@ jobs:
     name: ci/docs-allowlist
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Enforce canonical docs allowlist
         run: ./validation/scripts/gate-hx-07-docs-allowlist.sh
 
@@ -158,7 +158,7 @@ jobs:
     name: ci/docs-frontmatter
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Require minimum docs frontmatter
         shell: bash
         run: |
@@ -192,7 +192,7 @@ jobs:
     name: ci/secret-scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
@@ -203,7 +203,7 @@ jobs:
     name: ci/voice-lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Ensure identity-only files stay free of operational syntax
         run: |
           set -e
@@ -221,7 +221,7 @@ jobs:
     name: ci/gate-hx-04-signature-roundtrip
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Validate manifest and slot signing round-trip
         run: ./validation/scripts/gate-hx-04-signature-roundtrip.py
 
@@ -229,7 +229,7 @@ jobs:
     name: ci/gate-hx-05-parent-cid-resolves
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Validate parent CID resolution
         run: ./validation/scripts/gate-hx-05-parent-cid-resolves.py
 
@@ -237,7 +237,7 @@ jobs:
     name: ci/gate-hx-06-strip-rehydrate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Validate strip and rehydrate rules
         run: ./validation/scripts/gate-hx-06-strip-rehydrate.sh
 
@@ -245,7 +245,7 @@ jobs:
     name: ci/gate-hx-07-docs-allowlist
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Enforce docs allowlist
         run: ./validation/scripts/gate-hx-07-docs-allowlist.sh
 
@@ -253,7 +253,7 @@ jobs:
     name: ci/gate-hx-08-voice-lint-extended
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Lint extended voice and soul surfaces
         run: ./validation/scripts/gate-hx-08-voice-lint-extended.sh
 
@@ -261,7 +261,7 @@ jobs:
     name: ci/x402-nonce-replay
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Reject replayed payment proofs
         run: ./validation/scripts/x402-nonce-replay.py
 
@@ -269,7 +269,7 @@ jobs:
     name: ci/royalty-determinism
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Ensure royalty payout determinism
         run: ./validation/scripts/royalty-determinism.py
 
@@ -277,7 +277,7 @@ jobs:
     name: ci/redaction-validator
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Validate trace redaction fixtures
         run: ./validation/scripts/redaction-validator.py
 
@@ -285,7 +285,7 @@ jobs:
     name: ci/aead-kats
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Install PyNaCl for libsodium vector validation
         run: python3 -m pip install --quiet pynacl cryptography
       - name: Run age and libsodium AEAD known-answer tests
@@ -295,7 +295,7 @@ jobs:
     name: ci/payout-target-format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Validate payout target fixtures and royalty split totals
         run: |
           ./validation/scripts/payout-target-format.py
@@ -305,7 +305,7 @@ jobs:
     name: ci/revocation-never-deletes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Enforce append-only revocation lineage
         run: ./validation/scripts/revocation-never-deletes.py
 
@@ -313,7 +313,7 @@ jobs:
     name: ci/chain-adapter-symmetry
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Enforce Base and Solana adapter symmetry
         run: ./validation/scripts/chain-adapter-symmetry.py
 
@@ -321,7 +321,7 @@ jobs:
     name: ci/preview-integrity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Reject tampered preview payloads on fetch
         run: ./validation/scripts/preview-integrity.py
 
@@ -329,7 +329,7 @@ jobs:
     name: ci/marketplace-envelope-kats
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - name: Install marketplace envelope validator dependencies
         run: python3 -m pip install cryptography pynacl
       - name: Validate marketplace envelope vectors
@@ -339,7 +339,7 @@ jobs:
     name: ci/changelog-regression
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 0
       - name: Require matching CHANGELOG section for annotated release tags
